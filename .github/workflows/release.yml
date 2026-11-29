@@ -37,6 +37,10 @@ jobs:
             cc: /usr/bin/gcc
             cxx: /usr/bin/g++
             arch: x64
+          - os: ubuntu-22.04-arm
+            cc: /usr/bin/gcc
+            cxx: /usr/bin/g++
+            arch: arm64
           - os: windows-2022
             cc: cl.exe
             cxx: cl.exe
