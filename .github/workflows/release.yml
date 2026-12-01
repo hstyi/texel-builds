@@ -13,6 +13,11 @@ on:
         required: true
         type: string
         default: 'main'
+      draft:
+        description: 'Is it a draft?'
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -207,7 +212,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ inputs.version }}
-          draft: true
+          draft: ${{ inputs.draft }}
           body_path: source/CHANGELOG.md
           fail_on_unmatched_files: true
           repository: texelmd/texel-releases
