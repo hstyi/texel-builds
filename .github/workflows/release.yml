@@ -13,11 +13,15 @@ on:
         required: true
         type: string
         default: 'main'
-      draft:
-        description: 'Is it a draft?'
+      release_mode:
+        description: 'Release mode'
         required: true
-        type: boolean
-        default: true
+        type: choice
+        default: build
+        options:
+          - build
+          - draft
+          - release
 
 permissions:
   contents: write
@@ -191,7 +195,7 @@ jobs:
             native/cmake-build-Windows-release/dist/*.xml
 
   release:
-    if: ${{ inputs.version != 'dev' }}
+    if: ${{ inputs.version != 'dev' && (inputs.release_mode == 'draft' || inputs.release_mode == 'release') }}
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -212,7 +216,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ inputs.version }}
-          draft: ${{ inputs.draft }}
+          draft: ${{ inputs.release_mode == 'draft' }}
           body_path: source/CHANGELOG.md
           fail_on_unmatched_files: true
           repository: texelmd/texel-releases
