@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version'
+        description: 'Version (e.g., 0.0.1)'
         required: true
         type: string
         default: dev
       ref:
-        description: 'Commit hash'
+        description: 'Git ref (e.g., main, commit SHA)'
         required: true
         type: string
         default: 'main'
