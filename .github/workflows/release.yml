@@ -154,6 +154,11 @@ jobs:
             webkit2gtk-4.1 \
             libsoup-3.0
 
+      - name: Set up macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install autoconf autoconf-archive automake libtool
+
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
